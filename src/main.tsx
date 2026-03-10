@@ -19,7 +19,7 @@ const router =
             element: <ExpensesPage/>,
             children: [
                 {
-                    path: '/expenses/:expenseId',
+                    path: ':expenseId',
                     element: <ExpensePage/>
                 }
             ]

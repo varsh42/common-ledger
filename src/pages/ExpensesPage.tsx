@@ -1,33 +1,31 @@
 import {useEffect, useState} from "react";
 import type {Expense} from "../models/Expense.ts";
 import { Link, Outlet } from 'react-router-dom';
+import { fetchExpenses as getExpenses } from '../services/api/ExpenseService.ts';
 
 function ExpensesPage() {
-    const BASE_URL = 'http://localhost:8080';
     const [expenses, setExpenses] = useState<Expense[]>([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<unknown>();
 
     useEffect(() => {
-        // Fetch expenses
-        const fetchExpenses = async () => {
+        const loadExpenses = async () => {
             setLoading(true);
             try {
-                const response = await fetch(`${BASE_URL}/api/expenses`);
-                const data: Expense[] = await response.json();
-                setExpenses(data);
+                const data = await getExpenses();
+                setExpenses(data as Expense[]);
             } catch (error: unknown) {
                 setError(error);
             } finally {
                 setLoading(false);
             }
         }
-        void fetchExpenses();
-    })
+        void loadExpenses();
+    }, []);
+
     if (error) {
         return <div>Something went wrong. Try again.</div>;
     }
-
 
     return (
         <div>
@@ -37,7 +35,7 @@ function ExpensesPage() {
                 return (
                     <div key={expense.id}>
                         <Link to={`/expenses/${expense.id}`}>
-                            {expense.description} - {expense.amount}
+                            {expense.description} - ${expense.amount}
                         </Link>
                     </div>
                 );

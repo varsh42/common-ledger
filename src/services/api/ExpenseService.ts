@@ -1,11 +1,43 @@
-import 'dotenv/config';
+import { MOCK_EXPENSES } from './mockData.ts';
+import type { Expense } from '../../models/Expense.ts';
 
-const API_BASE_URL = process.env.API_BASE_URL || 'http://localhost:3000';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000';
+const USE_MOCK = true;
 
-export async function fetchExpenses() {
+export async function fetchExpenses(): Promise<Expense[]> {
+    if (USE_MOCK) {
+        // Simulate a delay for the API call
+        return new Promise((resolve) => {
+            setTimeout(() => {
+                resolve(MOCK_EXPENSES);
+            }, 500);
+        });
+    }
+
     const response = await fetch(`${API_BASE_URL}/api/expenses`);
     if (!response.ok) {
         throw new Error('Failed to fetch expenses');
+    }
+    return await response.json();
+}
+
+export async function fetchExpenseById(id: number): Promise<Expense> {
+    if (USE_MOCK) {
+        return new Promise((resolve, reject) => {
+            setTimeout(() => {
+                const expense = MOCK_EXPENSES.find(e => e.id === id);
+                if (expense) {
+                    resolve(expense);
+                } else {
+                    reject(new Error(`Expense with id ${id} not found`));
+                }
+            }, 300);
+        });
+    }
+
+    const response = await fetch(`${API_BASE_URL}/api/expenses/${id}`);
+    if (!response.ok) {
+        throw new Error(`Failed to fetch expense with id ${id}`);
     }
     return await response.json();
 }
