@@ -2,6 +2,8 @@ import {useEffect, useState} from "react";
 import type {Expense} from "../models/Expense.ts";
 import { Link, Outlet } from 'react-router-dom';
 import { fetchExpenses as getExpenses } from '../services/api/ExpenseService.ts';
+import ExpenseTable from '../components/ExpenseTable.tsx';
+import { ArrowLeft } from 'lucide-react';
 
 function ExpensesPage() {
     const [expenses, setExpenses] = useState<Expense[]>([]);
@@ -28,19 +30,18 @@ function ExpensesPage() {
     }
 
     return (
-        <div>
-            <h1>Expenses</h1>
+        <div style={{ padding: '2rem', maxWidth: '1200px', margin: '0 auto' }}>
+            <div style={{ marginBottom: '1rem' }}>
+                <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none', color: 'var(--color-bean)' }}>
+                    <ArrowLeft size={16} /> Back to Home
+                </Link>
+            </div>
+            <h1 style={{ textAlign: 'left', marginBottom: '1.5rem', color: 'var(--color-cherry)' }}>Expenses</h1>
             {loading && <div>Loading...</div>}
-            {expenses.map(function (expense) {
-                return (
-                    <div key={expense.id}>
-                        <Link to={`/expenses/${expense.id}`}>
-                            {expense.description} - ${expense.amount}
-                        </Link>
-                    </div>
-                );
-            })}
-            <Outlet />
+            {!loading && <ExpenseTable expenses={expenses} />}
+            <div style={{ marginTop: '2rem' }}>
+                <Outlet />
+            </div>
         </div>
     );
 }

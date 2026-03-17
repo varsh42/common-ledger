@@ -1,0 +1,82 @@
+.expense-table-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  background-color: #ffffff;
+  margin-top: 2rem;
+  border: 1px solid #e2e8f0;
+}
+
+.expense-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.expense-table thead {
+  background-color: var(--color-bean);
+  border-bottom: 2px solid var(--color-shaded);
+}
+
+.expense-table th {
+  padding: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #ffffff;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+}
+
+.expense-table tbody tr {
+  border-bottom: 1px solid #f1f5f9;
+  transition: background-color 0.2s;
+}
+
+.expense-table tbody tr:hover {
+  background-color: rgba(209, 3, 0, 0.05); /* Very light cherry on hover */
+  cursor: pointer;
+}
+
+.expense-table td {
+  padding: 1rem;
+  color: var(--color-shaded);
+  vertical-align: middle;
+}
+
+.amount-cell {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  text-align: right;
+  color: var(--color-cherry) !important;
+}
+
+.status-badge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  text-transform: uppercase;
+}
+
+.type-reimbursement {
+  background-color: #fef2f2;
+  color: var(--color-cherry);
+  border: 1px solid var(--color-cherry);
+}
+
+.type-direct-payment {
+  background-color: #f0f4f8;
+  color: var(--color-bean);
+  border: 1px solid var(--color-bean);
+}
+
+.type-invoice {
+  background-color: #292929;
+  color: #ffffff;
+  border: 1px solid #292929;
+}

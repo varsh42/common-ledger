@@ -1,7 +1,7 @@
 import type { Expense } from '../../models/Expense.ts';
 import { ExpenseType } from '../../types/ExpenseType.ts';
 
-export const MOCK_EXPENSES: Expense[] = [
+export let MOCK_EXPENSES: Expense[] = [
     {
         id: 1,
         description: 'Office Supplies',
