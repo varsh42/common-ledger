@@ -11,4 +11,6 @@ export interface Expense {
     Category: string,
     Amount: number,
     Claimant: string,
+    budgetItem: string,
+    fundingSource: string
 }

@@ -12,7 +12,9 @@ export let MOCK_EXPENSES: Expense[] = [
         Vendor: 'Staples',
         Category: 'Supplies',
         Amount: 50.00,
-        Claimant: 'John Doe'
+        Claimant: 'John Doe',
+        budgetItem: 'Operations',
+        fundingSource: 'General Fund'
     },
     {
         id: 2,
@@ -24,7 +26,9 @@ export let MOCK_EXPENSES: Expense[] = [
         Vendor: 'The Local Bistro',
         Category: 'Entertainment',
         Amount: 75.45,
-        Claimant: 'Jane Smith'
+        Claimant: 'Jane Smith',
+        budgetItem: 'Business Development',
+        fundingSource: 'Marketing Budget'
     },
     {
         id: 3,
@@ -36,6 +40,8 @@ export let MOCK_EXPENSES: Expense[] = [
         Vendor: 'AWS',
         Category: 'Software',
         Amount: 120.00,
-        Claimant: 'Dev Team'
+        Claimant: 'Dev Team',
+        budgetItem: 'IT Infrastructure',
+        fundingSource: 'Internal R&D'
     }
 ];

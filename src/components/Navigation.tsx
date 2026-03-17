@@ -1,20 +1,28 @@
 import { Link, useLocation, NavLink } from 'react-router-dom';
-import { Home, ChevronRight, LayoutList } from 'lucide-react';
+import { Home, ChevronRight } from 'lucide-react';
 import './Navigation.css';
 
 export function Navbar() {
   return (
     <nav className="navbar">
-      <Link to="/" className="navbar-brand">
-        COMMON LEDGER
-      </Link>
-      <div className="navbar-links">
-        <NavLink to="/" className={({ isActive }) => isActive ? "navbar-link active" : "navbar-link"}>
-          Home
-        </NavLink>
-        <NavLink to="/expenses" className={({ isActive }) => isActive ? "navbar-link active" : "navbar-link"}>
-          Expenses
-        </NavLink>
+      <div className="navbar-container">
+        <Link to="/" className="navbar-brand">
+          COMMON LEDGER
+        </Link>
+        <div className="navbar-links">
+          <NavLink to="/" className={({ isActive }) => isActive ? "navbar-link active" : "navbar-link"}>
+            Home
+          </NavLink>
+          <NavLink to="/expenses" className={({ isActive }) => isActive ? "navbar-link active" : "navbar-link"}>
+            Expenses
+          </NavLink>
+          <NavLink to="/bank-transactions" className={({ isActive }) => isActive ? "navbar-link active" : "navbar-link"}>
+            Bank Transactions
+          </NavLink>
+          <NavLink to="/reconciliation" className={({ isActive }) => isActive ? "navbar-link active" : "navbar-link"}>
+            Reconciliation
+          </NavLink>
+        </div>
       </div>
     </nav>
   );
@@ -40,7 +48,7 @@ export function Breadcrumbs() {
         const to = `/${pathnames.slice(0, index + 1).join('/')}`;
         
         // Custom formatting for specific segments
-        const label = value.charAt(0).toUpperCase() + value.slice(1);
+        const label = value.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
         const displayLabel = !isNaN(Number(value)) ? `Expense Details (#${value})` : label;
 
         return (

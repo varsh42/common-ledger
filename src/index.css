@@ -3,6 +3,8 @@
   --color-bean: #525229;
   --color-shaded: #292929;
   --color-off-white: #fcfaf7;
+  --color-light-bg: #ffffff; /* Sidebar is now pure white */
+  --color-form-tint: #f9f9f6; /* Form has a subtle warm tint */
   
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;

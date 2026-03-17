@@ -8,7 +8,9 @@ import {
   FileText,
   CreditCard,
   Receipt,
-  FileSpreadsheet
+  FileSpreadsheet,
+  PieChart,
+  Wallet
 } from 'lucide-react';
 import './ExpenseTable.css';
 import { ExpenseType } from '../types/ExpenseType';
@@ -54,8 +56,9 @@ export function ExpenseTable({ expenses }: ExpenseTableProps) {
             <th><div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Calendar size={16} /> Date</div></th>
             <th><div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><FileText size={16} /> Description</div></th>
             <th><div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Building2 size={16} /> Vendor</div></th>
+            <th><div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><PieChart size={16} /> Budget Item</div></th>
+            <th><div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Wallet size={16} /> Funding</div></th>
             <th><div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Tag size={16} /> Category</div></th>
-            <th><div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><User size={16} /> Claimant</div></th>
             <th>Type</th>
             <th style={{ textAlign: 'right' }}>Amount</th>
           </tr>
@@ -66,8 +69,9 @@ export function ExpenseTable({ expenses }: ExpenseTableProps) {
               <td>{new Date(expense.dateIncurred).toLocaleDateString()}</td>
               <td style={{ fontWeight: 500 }}>{expense.description}</td>
               <td>{expense.Vendor}</td>
+              <td>{expense.budgetItem}</td>
+              <td>{expense.fundingSource}</td>
               <td>{expense.Category}</td>
-              <td>{expense.Claimant}</td>
               <td>
                 <span className={getTypeBadgeClass(expense.ExpenseType)}>
                   {getTypeIcon(expense.ExpenseType)}
